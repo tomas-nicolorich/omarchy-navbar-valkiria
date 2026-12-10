@@ -14,6 +14,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import qs.Commons
+import qs.Commons as Commons
 
 PanelWindow {
   id: menu
@@ -62,8 +63,8 @@ PanelWindow {
     readonly property bool vertical: menu.dog ? menu.dog.vertical : false
     readonly property int barSize: menu.dog ? menu.dog.barSize : 26
 
-    color: Color.popups.background
-    border.color: Color.popups.border
+    color: Commons.Color.popups.background
+    border.color: Commons.Color.popups.border
     border.width: 1
     radius: Style.cornerRadius
     // Fades in; with animations off (Style.duration is 0) it just appears.
@@ -98,7 +99,7 @@ PanelWindow {
       Text {
         text: strings.t("menu.title", "Valkiria")
         textFormat: Text.PlainText
-        color: Color.popups.text
+        color: Commons.Color.popups.text
         opacity: 0.55
         font.family: Style.fontFamily
         font.pixelSize: Style.font.size ? Style.font.size : 12
@@ -117,7 +118,7 @@ PanelWindow {
         implicitHeight: rowText.implicitHeight + Style.space(9)
         radius: Style.cornerRadius
         color: rowHover.hovered
-          ? Qt.rgba(Color.popups.text.r, Color.popups.text.g, Color.popups.text.b, 0.10)
+          ? Qt.rgba(Commons.Color.popups.text.r, Commons.Color.popups.text.g, Commons.Color.popups.text.b, 0.10)
           : "transparent"
 
         Text {
@@ -126,7 +127,7 @@ PanelWindow {
           anchors.verticalCenter: parent.verticalCenter
           text: (row.toggle ? (row.active ? "● " : "○ ") : "") + row.label
           textFormat: Text.PlainText
-          color: Color.popups.text
+          color: Commons.Color.popups.text
           opacity: row.active ? 1.0 : 0.7
           font.family: Style.fontFamily
           font.pixelSize: Style.font.size ? Style.font.size : 12

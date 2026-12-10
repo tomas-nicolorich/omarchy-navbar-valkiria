@@ -18,6 +18,7 @@ import Quickshell.Hyprland
 import Quickshell.Services.Mpris
 import Quickshell.Services.UPower
 import qs.Commons
+import qs.Commons as Commons
 import "Brain.js" as Brain
 import "Config.js" as Config
 import "Menu.js" as Menu
@@ -191,7 +192,7 @@ Item {
 
   // A theme switch repaints her mid-stride, which is a good excuse to have
   // it startle. The first assignment is the initial colour, not a change.
-  readonly property color themeInk: Color.bar.text
+  readonly property color themeInk: Commons.Color.bar.text
   property bool _themeSeen: false
   onThemeInkChanged: {
     if (_themeSeen && reactions.theme !== false) {
@@ -539,9 +540,9 @@ Item {
       pose: root.dogPose
       mirror: root.dogFacing < 0
       animTick: root.animTick
-      fillColor: Color.bar.text
-      inkColor: Color.bar.background
-      accentColor: Color.accent
+      fillColor: Commons.Color.bar.text
+      inkColor: Commons.Color.bar.background
+      accentColor: Commons.Color.accent
 
       // Along the bar she sits where the brain put her; across the bar she
       // stays centred in the strip.

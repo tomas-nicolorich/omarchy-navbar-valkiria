@@ -6,7 +6,7 @@
 
 import QtQuick
 import Quickshell
-import qs.Commons
+import qs.Commons as Commons
 
 Item {
   id: root
@@ -60,9 +60,9 @@ Item {
       ? root.QsWindow.window.screen.devicePixelRatio : 1)
     assetDir: Qt.resolvedUrl("assets").toString().replace(/\/$/, "")
     pose: "yard-blanket"
-    fillColor: Color.bar.text
-    inkColor: Color.bar.background
-    accentColor: Color.accent
+    fillColor: Commons.Color.bar.text
+    inkColor: Commons.Color.bar.background
+    accentColor: Commons.Color.accent
     // The blanket sits at the right end of the slot, as the brain expects.
     x: root.width - width
     y: Math.round((root.height - height) / 2)

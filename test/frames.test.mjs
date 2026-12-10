@@ -93,7 +93,16 @@ test("DogSprite is crisp at exactly one art pixel per device pixel, and its acce
   assert.match(sprite, /crisp:[^\n]*devicePixels/);
   for (const file of ["Valkiria.qml", "Widget.qml"]) {
     const src = readFileSync(join(REPO, file), "utf8");
-    assert.match(src, /accentColor:\s*Color\./, `${file}: accentColor must come from the theme`);
+    assert.match(src, /accentColor:\s*Commons\.Color\./, `${file}: accentColor must come from the theme`);
+  }
+});
+
+// Qt 6.12 has its own QtQuick Color type, which wins over the theme's Color
+// wherever QML names it bare.
+test("theme colours are read through Commons.Color", () => {
+  for (const file of readdirSync(REPO).filter((f) => f.endsWith(".qml"))) {
+    const src = readFileSync(join(REPO, file), "utf8");
+    assert.doesNotMatch(src, /(?<![\w.])Color\./, `${file}: use Commons.Color`);
   }
 });
 
