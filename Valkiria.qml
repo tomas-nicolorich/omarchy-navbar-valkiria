@@ -280,7 +280,11 @@ Item {
     return false
   }
 
-  readonly property bool hidden: barHidden || underFullscreen
+  // A yard with no width is one tomas.compact-bar hid on a narrow screen, where
+  // she would only walk over the widgets that are left.
+  readonly property bool yardHidden: !!yardRecord && yardRecord.w <= 0
+
+  readonly property bool hidden: barHidden || underFullscreen || yardHidden
 
   readonly property bool maskActive: dogSettled && root.pettable && !root.hidden
 
